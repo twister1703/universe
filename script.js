@@ -52,6 +52,62 @@ document.getElementById("celebrate").addEventListener("click", () => {
   burst(window.innerWidth / 2, window.innerHeight * 0.4, 300);
 });
 
+function playBlowSound() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  audioContext ||= new AudioContext();
+
+  const duration = 0.28;
+  const frameCount = audioContext.sampleRate * duration;
+  const buffer = audioContext.createBuffer(1, frameCount, audioContext.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < frameCount; i += 1) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / frameCount);
+  }
+
+  const source = audioContext.createBufferSource();
+  const filter = audioContext.createBiquadFilter();
+  const gain = audioContext.createGain();
+  source.buffer = buffer;
+  filter.type = "lowpass";
+  filter.frequency.value = 850;
+  gain.gain.setValueAtTime(0.38, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioContext.destination);
+  source.start();
+}
+
+function addAirGust(flame) {
+  const rect = flame.getBoundingClientRect();
+  const gust = document.createElement("div");
+  gust.className = "air-gust";
+  gust.style.left = `${rect.left + rect.width / 2}px`;
+  gust.style.top = `${rect.top + rect.height / 2}px`;
+  document.body.appendChild(gust);
+  setTimeout(() => gust.remove(), 750);
+}
+
+const flames = [...document.querySelectorAll(".flame")];
+
+flames.forEach((flame) => {
+  flame.addEventListener("click", () => {
+    if (flame.classList.contains("is-out")) return;
+    playBlowSound();
+    addAirGust(flame);
+    flame.classList.add("is-out");
+    flame.setAttribute("aria-label", "Candle blown out");
+
+    if (flames.every((item) => item.classList.contains("is-out"))) {
+      const cake = document.querySelector(".cake");
+      cake.classList.add("wish-all-out");
+      burst(window.innerWidth / 2, window.innerHeight * 0.55, 180);
+      playChime();
+    }
+  });
+});
+
 const canvas = document.getElementById("confetti");
 const context = canvas.getContext("2d");
 let particles = [];
