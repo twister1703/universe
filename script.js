@@ -124,8 +124,6 @@ flames.forEach((flame) => {
     cake.classList.add("wish-all-out");
     cakeMessage.textContent = "A wish made. The magic begins...";
     cakeMessage.classList.add("is-visible");
-    burst(window.innerWidth / 2, window.innerHeight * 0.55, 180);
-    playChime();
   });
 });
 
