@@ -49,7 +49,9 @@ document.getElementById("to-finale").addEventListener("click", () => {
 });
 document.getElementById("celebrate").addEventListener("click", () => {
   playChime();
-  burst(window.innerWidth / 2, window.innerHeight * 0.4, 300);
+  burst(window.innerWidth / 2, window.innerHeight * 0.55, 300);
+  resetCandles();
+  goTo("wish");
 });
 
 function playBlowSound() {
@@ -90,6 +92,19 @@ function addAirGust(flame) {
 }
 
 const flames = [...document.querySelectorAll(".flame")];
+const cake = document.querySelector(".cake");
+
+function resetCandles() {
+  cake.classList.remove("wish-all-out");
+  flames.forEach((flame, index) => {
+    setTimeout(() => {
+      flame.classList.remove("is-out");
+      flame.classList.add("is-relighting");
+      flame.setAttribute("aria-label", `Blow out ${["first", "second", "third"][index]} candle`);
+      setTimeout(() => flame.classList.remove("is-relighting"), 700);
+    }, index * 220);
+  });
+}
 
 flames.forEach((flame) => {
   flame.addEventListener("click", () => {
