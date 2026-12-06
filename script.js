@@ -103,7 +103,7 @@ function resetCandles() {
     setTimeout(() => {
       flame.classList.remove("is-out");
       flame.classList.add("is-relighting");
-      flame.setAttribute("aria-label", `Blow out ${["first", "second", "third"][index]} candle`);
+      flame.setAttribute("aria-label", "Blow out all candles");
       setTimeout(() => flame.classList.remove("is-relighting"), 700);
     }, index * 220);
   });
@@ -111,19 +111,21 @@ function resetCandles() {
 
 flames.forEach((flame) => {
   flame.addEventListener("click", () => {
-    if (flame.classList.contains("is-out") || flame.classList.contains("is-relighting")) return;
-    playBlowSound();
-    addAirGust(flame);
-    flame.classList.add("is-out");
-    flame.setAttribute("aria-label", "Candle blown out");
+    if (flames.every((item) => item.classList.contains("is-out"))) return;
 
-    if (flames.every((item) => item.classList.contains("is-out"))) {
-      cake.classList.add("wish-all-out");
-      cakeMessage.textContent = "A wish made. The magic begins...";
-      cakeMessage.classList.add("is-visible");
-      burst(window.innerWidth / 2, window.innerHeight * 0.55, 180);
-      playChime();
-    }
+    playBlowSound();
+
+    flames.forEach((item) => {
+      addAirGust(item);
+      item.classList.add("is-out");
+      item.setAttribute("aria-label", "Candle blown out");
+    });
+
+    cake.classList.add("wish-all-out");
+    cakeMessage.textContent = "A wish made. The magic begins...";
+    cakeMessage.classList.add("is-visible");
+    burst(window.innerWidth / 2, window.innerHeight * 0.55, 180);
+    playChime();
   });
 });
 
