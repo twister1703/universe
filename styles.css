@@ -221,15 +221,67 @@ body::before {
   width: 10px;
   height: 16px;
   bottom: 125px;
+  border: 0;
+  padding: 0;
   border-radius: 60% 40% 60% 40%;
   background: #ffd36f;
   box-shadow: 0 0 20px #ffb15c;
   animation: flicker .8s alternate infinite;
+  cursor: pointer;
+  transform-origin: bottom;
 }
 
 .flame-one { left: 72px; }
 .flame-two { left: 106px; animation-delay: -.25s; }
 .flame-three { left: 140px; animation-delay: -.5s; }
+
+.flame:hover {
+  filter: brightness(1.18);
+  box-shadow: 0 0 28px #ffc66b;
+}
+
+.flame.is-out {
+  pointer-events: none;
+  animation: blow-out .28s ease-out forwards;
+}
+
+.flame.is-out::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: 14px;
+  width: 8px;
+  height: 22px;
+  border-radius: 50%;
+  border-left: 2px solid rgba(255,255,255,.42);
+  filter: blur(1px);
+  transform: rotate(-18deg);
+  animation: smoke 2s ease-out forwards;
+}
+
+.air-gust {
+  position: fixed;
+  z-index: 18;
+  width: 120px;
+  height: 20px;
+  pointer-events: none;
+  border-radius: 50%;
+  border-top: 3px solid rgba(255,255,255,.58);
+  filter: blur(1px);
+  transform: translate(-50%, -50%) rotate(-8deg);
+  animation: gust .7s ease-out forwards;
+}
+
+.wish-all-out::after {
+  content: "A wish made. The magic begins...";
+  display: block;
+  margin-top: 4px;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1rem;
+  letter-spacing: .03em;
+  animation: wish-reveal .8s ease-out;
+}
 
 .text-button {
   border: 0;
@@ -346,6 +398,28 @@ body::before {
   15% { transform: scale(1.12); }
   30% { transform: scale(.96); }
   45% { transform: scale(1.06); }
+}
+
+@keyframes blow-out {
+  0% { transform: scale(1) rotate(0); opacity: 1; }
+  35% { transform: scale(.8, 1.2) rotate(-22deg) translateX(-8px); opacity: 1; }
+  100% { transform: scale(.15, .3) translateX(-45px) translateY(-12px); opacity: 0; }
+}
+
+@keyframes smoke {
+  0% { transform: translate(0, 0) rotate(-18deg) scale(.5); opacity: .8; }
+  100% { transform: translate(18px, -38px) rotate(12deg) scale(1.8); opacity: 0; }
+}
+
+@keyframes gust {
+  0% { width: 20px; opacity: 0; }
+  25% { opacity: .9; }
+  100% { width: 180px; opacity: 0; transform: translate(-50%, -50%) translateX(55px) rotate(-8deg); }
+}
+
+@keyframes wish-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 700px) {
