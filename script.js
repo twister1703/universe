@@ -35,6 +35,28 @@ document.querySelectorAll("[data-target]").forEach((dot) => {
   dot.addEventListener("click", () => goTo(dot.dataset.target));
 });
 
+document.querySelectorAll(".memory-card").forEach((card) => {
+  const toggleCard = () => {
+    const willOpen = !card.classList.contains("is-open");
+    document.querySelectorAll(".memory-card").forEach((item) => {
+      item.classList.remove("is-open");
+      item.setAttribute("aria-expanded", "false");
+    });
+    if (willOpen) {
+      card.classList.add("is-open");
+      card.setAttribute("aria-expanded", "true");
+    }
+  };
+
+  card.addEventListener("click", toggleCard);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleCard();
+    }
+  });
+});
+
 document.getElementById("open-surprise").addEventListener("click", () => {
   playChime();
   burst(window.innerWidth / 2, window.innerHeight * 0.45, 220);
