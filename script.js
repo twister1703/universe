@@ -1,0 +1,112 @@
+const sections = [...document.querySelectorAll(".scene")];
+const dots = [...document.querySelectorAll(".progress-dot")];
+let audioContext;
+
+function playChime() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  audioContext ||= new AudioContext();
+  const notes = [261.63, 329.63, 392, 523.25];
+  notes.forEach((frequency, index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    const start = audioContext.currentTime + index * 0.12;
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.12, start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.7);
+    oscillator.start(start);
+    oscillator.stop(start + 0.75);
+  });
+}
+
+function goTo(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  sections.forEach((section) => section.classList.toggle("is-active", section === target));
+  dots.forEach((dot) => dot.classList.toggle("is-active", dot.dataset.target === id));
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.querySelectorAll("[data-target]").forEach((dot) => {
+  dot.addEventListener("click", () => goTo(dot.dataset.target));
+});
+
+document.getElementById("open-surprise").addEventListener("click", () => {
+  playChime();
+  burst(window.innerWidth / 2, window.innerHeight * 0.45, 220);
+  setTimeout(() => goTo("wish"), 650);
+});
+
+document.getElementById("to-twists").addEventListener("click", () => goTo("twists"));
+document.getElementById("to-letter").addEventListener("click", () => goTo("letter"));
+document.getElementById("to-finale").addEventListener("click", () => {
+  burst(window.innerWidth / 2, window.innerHeight / 2, 180);
+  goTo("finale");
+});
+document.getElementById("celebrate").addEventListener("click", () => {
+  playChime();
+  burst(window.innerWidth / 2, window.innerHeight * 0.4, 300);
+});
+
+const canvas = document.getElementById("confetti");
+const context = canvas.getContext("2d");
+let particles = [];
+
+function resizeCanvas() {
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * scale;
+  canvas.height = window.innerHeight * scale;
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+}
+
+function burst(x, y, count = 120) {
+  const colors = ["#ff9bb8", "#ffd98a", "#ffffff", "#ef5a91", "#c9a7ff"];
+  for (let i = 0; i < count; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 3 + Math.random() * 10;
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 3,
+      gravity: 0.08 + Math.random() * 0.08,
+      size: 4 + Math.random() * 7,
+      rotation: Math.random() * Math.PI,
+      spin: (Math.random() - 0.5) * 0.2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 180 + Math.random() * 80
+    });
+  }
+}
+
+function animate() {
+  context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  particles = particles.filter((particle) => particle.life > 0);
+
+  particles.forEach((particle) => {
+    particle.vy += particle.gravity;
+    particle.vx *= 0.995;
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.rotation += particle.spin;
+    particle.life -= 1;
+
+    context.save();
+    context.translate(particle.x, particle.y);
+    context.rotate(particle.rotation);
+    context.globalAlpha = Math.min(1, particle.life / 40);
+    context.fillStyle = particle.color;
+    context.fillRect(-particle.size / 2, -particle.size / 3, particle.size, particle.size * 0.65);
+    context.restore();
+  });
+
+  requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+animate();
