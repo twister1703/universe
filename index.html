@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#160829" />
+    <title>Happy Birthday, Anika!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+
+    <main>
+      <section class="scene intro is-active" id="intro">
+        <div class="sparkles" aria-hidden="true"></div>
+        <p class="eyebrow">A tiny universe made for</p>
+        <h1 class="glitch" data-text="ANIKA">ANIKA</h1>
+        <p class="intro-copy">Today, the ordinary world has a new main character.</p>
+        <button class="primary-button" id="open-surprise" type="button">
+          <span>Open your surprise</span>
+        </button>
+        <p class="sound-note">Turn on sound for the full magic</p>
+      </section>
+
+      <section class="scene wish" id="wish">
+        <div class="birthday-burst" aria-hidden="true"></div>
+        <p class="eyebrow">Today belongs to</p>
+        <h2>The <em>Cutest</em> Human<br />In Every Universe</h2>
+        <p class="wish-line">Anika, your smile is the plot twist that makes every ordinary day worth remembering.</p>
+        <div class="cake" aria-label="A birthday cake with candles">
+          <div class="flame flame-one"></div>
+          <div class="flame flame-two"></div>
+          <div class="flame flame-three"></div>
+          <div class="candles">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-base"></div>
+        </div>
+        <button class="text-button" id="to-twists" type="button">But wait… the story is not done <span>↓</span></button>
+      </section>
+
+      <section class="scene twists" id="twists">
+        <p class="eyebrow">Plot twist #1</p>
+        <h2>You thought this was<br />just a birthday wish?</h2>
+        <div class="memory-grid">
+          <article>
+            <span class="memory-number">01</span>
+            <h3>My favorite friend</h3>
+            <p>Not just a sister from family - also the friend who makes life feel lighter.</p>
+          </article>
+          <article>
+            <span class="memory-number">02</span>
+            <h3>The chaos maker</h3>
+            <p>Somehow every boring moment becomes a story when you're around.</p>
+          </article>
+          <article>
+            <span class="memory-number">03</span>
+            <h3>The heart of our world</h3>
+            <p>A little sister, a best friend, and one very precious human.</p>
+          </article>
+        </div>
+        <button class="text-button" id="to-letter" type="button">Open the secret letter <span>→</span></button>
+      </section>
+
+      <section class="scene letter" id="letter">
+        <div class="letter-card">
+          <p class="eyebrow">A letter for Anika</p>
+          <h2>Dear You,</h2>
+          <p>
+            I hope this new year of your life surprises you with soft mornings,
+            fearless dreams, loud laughter, honest people, and moments so beautiful
+            they feel unreal.
+          </p>
+          <p>
+            May you grow stronger without losing your softness. May you reach every
+            dream, but never forget how loved you already are.
+          </p>
+          <p class="signature">Happy Birthday, my favorite little sister & friend.</p>
+          <button class="primary-button" id="to-finale" type="button">
+            <span>One last surprise</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="scene finale" id="finale">
+        <div class="heart-wrap" aria-hidden="true">
+          <div class="pulse-heart">♥</div>
+        </div>
+        <p class="eyebrow">The universe agreed</p>
+        <h2>We are all lucky<br />to have <em>Anika</em></h2>
+        <p class="final-wish">May your world stay kind and your smile stay forever.</p>
+        <button class="primary-button" id="celebrate" type="button">
+          <span>Celebrate again</span>
+        </button>
+      </section>
+    </main>
+
+    <nav class="progress" aria-label="Birthday surprise progress">
+      <button class="progress-dot is-active" data-target="intro" aria-label="Start"></button>
+      <button class="progress-dot" data-target="wish" aria-label="Birthday wish"></button>
+      <button class="progress-dot" data-target="twists" aria-label="Plot twists"></button>
+      <button class="progress-dot" data-target="letter" aria-label="Letter"></button>
+      <button class="progress-dot" data-target="finale" aria-label="Finale"></button>
+    </nav>
+
+    <script src="script.js"></script>
+  </body>
+</html>
