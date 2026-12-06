@@ -245,6 +245,11 @@ body::before {
   animation: blow-out .28s ease-out forwards;
 }
 
+.flame.is-relighting {
+  pointer-events: none;
+  animation: relight .65s ease-out both;
+}
+
 .flame.is-out::after {
   content: "";
   position: absolute;
@@ -420,6 +425,12 @@ body::before {
 @keyframes wish-reveal {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes relight {
+  0% { transform: scale(.15) translateY(12px); opacity: 0; box-shadow: 0 0 0 transparent; }
+  45% { transform: scale(.7) translateY(5px); opacity: .8; box-shadow: 0 0 18px #ffb15c; }
+  100% { transform: scale(1) translateY(0); opacity: 1; box-shadow: 0 0 20px #ffb15c; }
 }
 
 @media (max-width: 700px) {
