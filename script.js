@@ -93,9 +93,12 @@ function addAirGust(flame) {
 
 const flames = [...document.querySelectorAll(".flame")];
 const cake = document.querySelector(".cake");
+const cakeMessage = document.querySelector(".cake-message");
 
 function resetCandles() {
   cake.classList.remove("wish-all-out");
+  cakeMessage.classList.remove("is-visible");
+  cakeMessage.textContent = "";
   flames.forEach((flame, index) => {
     setTimeout(() => {
       flame.classList.remove("is-out");
@@ -108,15 +111,16 @@ function resetCandles() {
 
 flames.forEach((flame) => {
   flame.addEventListener("click", () => {
-    if (flame.classList.contains("is-out")) return;
+    if (flame.classList.contains("is-out") || flame.classList.contains("is-relighting")) return;
     playBlowSound();
     addAirGust(flame);
     flame.classList.add("is-out");
     flame.setAttribute("aria-label", "Candle blown out");
 
     if (flames.every((item) => item.classList.contains("is-out"))) {
-      const cake = document.querySelector(".cake");
       cake.classList.add("wish-all-out");
+      cakeMessage.textContent = "A wish made. The magic begins...";
+      cakeMessage.classList.add("is-visible");
       burst(window.innerWidth / 2, window.innerHeight * 0.55, 180);
       playChime();
     }
